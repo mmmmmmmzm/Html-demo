@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+        }
+
+        /* body{
+            background-color: #f0f0f0;
+        } */
+
+        /* 实现粘性页脚关键设置 */
+        html,body{
+            height:100%;
+        }
+        body{
+            background-color: #f0f0f0;
+            display:flex;
+            flex-direction:column;
+        }
+        /* 主体占剩余空间，把footer挤到底 */
+        .wrap{
+            flex: 1;
+        }
+
+        /* 1.头部区域logo盒子：高70px,上内边距30px。 */
+        #logoArea{
+            height: 70px;
+            padding-top: 30px;
+        }
+
+        /* 2.logo图片：左外边距150px。 */
+        #logoArea img{
+            margin-left: 150px;
+        }
+
+        /* 3.文本框控件：右浮动，右外边距200px，宽度400px，高度37px，边框（实线，1px，#b8b7b7），边框圆角3px，左内边距10px，盒子阴影（水平0px，垂直0px，模糊半径4px，#999） */
+        #logoArea input{
+            float: right;
+            margin-right: 200px;
+            width: 400px;
+            height: 37px;
+            border: solid 1px #b8b7b7;
+            border-radius: 3%;
+            padding-left: 10px;
+            box-shadow: 0 0 4px #999;
+        }
+
+        /* 4.无序列表：颜色#96b97d，行高40px，高度40px，左内边距150px */
+        #header ul{
+            background-color: #96b97d;
+            line-height: 40px;
+            height: 40px;
+            padding-left: 150px;
+        }
+
+        /* 5.无序列表列表项：左浮动，字体大小14px，列表样式不显示任何符号 */
+        #header ul li{
+            float: left;
+            font-size: 14px;
+            list-style-type: none;
+        }
+
+        /* 6.无序列表列表项超链接：颜色#f8f7f7，内边距（上下0px，左右10px），文本装饰没有装饰，转换为块级元素 */
+        #header ul li a{
+            color: #f8f7f7;
+            padding: 0px 10px;
+            text-decoration: none;
+            display: block;
+        }
+
+        /* 7.无序列表列表项超链接悬浮：背景图片（navarrow.png，不平铺，居中，底部），背景大小10px，颜色#f3e777 */
+        #header ul li a:hover{
+            background-image: url(./images/navarrow.png) no-repeat center bottom;
+            /* background-repeat: no-repeat; */
+            /* background-position: center bottom; */
+            background-size: 10px;
+            background-color: #f3e777;
+        }
+
+        /* ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+        /* 1.内容盒子：清除浮动 */
+        #content:after {
+            content: "";
+            display: block;
+            height: 0;
+            clear: both;
+        }
+
+        /* 2.左方盒子：左浮动，宽度180px，外边距（上20px，右0px，下0px，左90px），边框（实线，1px，#ccc），边框圆角3px，盒子阴影（水平0px，向下垂直1px，#aaa） */
+        #left{
+            float: left;
+            width: 180px;
+            margin: 20px 0px 0 90px;
+            border: solid 1px #ccc;
+            border-radius: 3px;
+            box-shadow: 0 1px #aaa;
+        }
+
+        /* 3.左方盒子p标签：行高35px，背景图片（list.png，不平铺，水平向右2px，居中），背景大小21px，颜色#666，左内边距25px */
+        #left p{
+            line-height: 35px;
+            background: url(./images/list.png) no-repeat 2px center;
+            background-size: 21px;
+            color: #666;
+            padding-left: 25px;
+        }
+
+        /* 4.左方无序列表列表项：列表样式不显示任何符号，行高40px，下边框（实现，1px，#ccc），背景颜色#fbfbfb */
+        #left ul li{
+            list-style-type: none;
+            line-height: 40px;
+            border-bottom: solid 1px #ccc;
+            background-color: #fbfbfb;
+        }
+
+        /* 5.左方无序列表列表项超链接：文本装饰没有装饰，颜色#222，字体大小14px，左内边距25px，背景图片（link.png，不平铺，水平向右3px，居中），转换为块级元素 */
+        #left ul li a{
+            text-decoration: none;
+            color: #222;
+            font-size: 14px;
+            padding-left: 25px;
+            background: url(./images/images/link.png) no-repeat 3px center;
+            display: block;
+        }
+
+        /* 6.右方盒子：左浮动，宽度75%，上外边距20px，背景颜色#fff，边框圆角3px，边框（实线，1px，#ddd） */
+        #right{
+            float: left;
+            /* width: 75px; */
+            margin-top: 20px;
+            background-color: #f0f0f0f0;
+            border-radius: 3px;
+            border: solid 1px #f0f0f0;
+        }
+
+        /* 7.右方盒子section标签：宽度1050px；外边距20px，内边距（上下15px，左右2px），超出盒子部分不可见 */
+        #right section{
+            width: 1050px;
+            margin: 0px 20px 20px 20px;
+            padding: 15px 2px;
+            overflow: hidden;
+            background-color: #ffffff;
+            /* border-radius: 10px; */
+        }
+
+        /* 8.右方盒子三级标题：首行缩进2字符，背景图片（list.png，不平铺，底部，水平向右5px），下边框（实线，1px，#ddd），颜色#333 */
+        #right h3{
+            text-indent: 15px;
+            background: url(./images/list.png) no-repeat bottom 5px;
+            border-bottom: solid 1px #ddd;
+            color: #333;
+        }
+
+        /* 9.右方盒子无序列表列表项：左浮动，列表样式不显示任何符号，宽度320px，
+        背景颜色#f6f6f6，边框圆角4px，外边距10px，高度100px，盒子模型尺寸计算方法border-box，内边距（上下10px，左右15px） */
+        #right ul li{
+            float: left;
+            list-style-type: none;
+            width: 320px;
+            background-color: #f6f6f6;
+            border-radius: 5px;
+            margin: 10px;
+            height: 100px;
+            box-sizing: border-box;
+            padding: 10px 15px;
+        }
+
+        /* 10.右方盒子无序列表列表项超链接：文本装饰没有装饰，转换为块级元素，高度100px */
+        #right ul li a{
+            text-decoration: none;
+            display: block;
+            height: 100px;
+        }
+
+        /* 11.右方盒子无序列表列表项超链接四级标题：颜色#849171，字体加粗，字体大小14px，行高30px，下外边距5px，左外边距-5px */
+        #right ul li a h4{
+            color: #849171;
+            font-weight: bold;
+            font-size: 14px;
+            line-height: 30px;
+            margin-bottom: 5px;
+            margin-left: -5px;
+        }
+
+        /* 12.右方盒子无序列表列表项超链接p标签：字体大小12px，颜色#777，左浮动，宽度240px，字体粗体，左外边距10px */
+        #right ul li a p{
+            font-size: 12px;
+            color: #777;
+            float: left;
+            width: 240px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        /* 13.右方盒子无序列表列表项超链接图像：左浮动 */
+        #right ul li a img{
+            float: left;
+        }
+
+        /* -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
+        /* 1.尾部盒子：行高50px，文本居中，颜色#666，字体大小12px，上边框（实线，1px，#bbb） */
+        /* footer{
+            line-height: 50px;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+            border-top: solid 1px #bbb;
+        } */
+
+        footer{
+            line-height: 50px;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+            border-top: solid 1px #bbb;
+            width:100%;
+            flex-shrink:0;
+        }
+    </style>
+</head>
+<body>
+        <div id="header">
+
+        <div id="logoArea"><img src="./images/logo.png"><input type="text" placeholder="搜索……"></div>
+
+        <ul>
+            <li><a href="#">首页</a></li>
+            <li><a href="#">菜鸟笔记</a></li>
+            <li><a href="#">菜鸟工具</a></li>
+            <li><a href="#">参考手册</a></li>
+            <li><a href="#">用户笔记</a></li>
+            <li><a href="#">测验/考试</a></li>
+            <li><a href="#">本地书签</a></li>
+        </ul>
+
+        </div>
+
+    <div id="content">
+        <div id="left">
+            <p>全部教程</p>
+            <ul>
+                <li><a href="#">HTML / CSS</a></li>
+                <li><a href="#">JavaScript</a></li>
+                <li><a href="#">服务端</a></li>
+                <li><a href="#">数据库</a></li>
+                <li><a href="#">移动端</a></li>
+                <li><a href="#">XML 教程</a></li>
+                <li><a href="#">ASP.NET</a></li>
+                <li><a href="#">Web Service</a></li>
+                <li><a href="#"> 开发工具</a></li>
+                <li><a href="#">网站建设</a></li>
+            </ul>
+        </div>
+        
+        <div id="right">
+            <section>
+                <h3>HTML / CSS</h3>
+                <ul>
+                    <li>
+                        <a href="#">
+                            <h4>【学习 HTML】</h4>
+                            <img src="./images/html.png">
+                            <p>HTML，即超文本标记语言（Hyper Text Markup Language）</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4>【学习 HTML5】</h4>
+                            <img src="./images/html5.png" />
+                            <p>HTML5 是下一代 HTML 标准</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4> 【学习 CSS】 </h4>
+                            <img src="./images/css.png" />
+                            <p> 层叠样式表（Cascading StyleSheet）</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4>【学习 CSS3】 </h4>
+                            <img src="./images/css3.png" />
+                            <p> CSS3是CSS技术的升级版本</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4>【学习 Bootstrap3】 </h4>
+                            <img src="./images/bt3.png" />
+                            <p> Bootstrap，来自 Twitter，是目前最受欢迎的前端框架</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4> 【学习 Bootstrap4】 </h4>
+                            <img src="./images/bt4.png" />
+                            <p> Bootstrap4 目前是 Bootstrap 的最新版本</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4> 【学习 Font Awesome】 </h4>
+                            <img src="./images/fta.png" />
+                            <p> Font Awesome 是一套绝佳的图标字体库和CSS框架。 </p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4> 【学习 Foundation】 </h4>
+                            <img src="./images/fd.png" />
+                            <p> Foundation 用于开发响应式的 HTML, CSS and JavaScript 框架</p>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+            
+            <section>
+                <h3>JavaScript</h3>
+                <ul>
+                    <li>
+                        <a href="https://www.runoob.com/">
+                            <h4>【学习JavaScript】</h4>
+                            <img src="./images/js.png" />
+                            <p>JavaScript 是 Web 的编程语言</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4>【学习 HTML DOM】</h4>
+                            <img src="./images/hd.png" />
+                            <p>HTML DOM 定义了访问和操作 HTML 文档的标准方法</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4> 【学习 jQuery】 </h4>
+                            <img src="./images/jq.png" />
+                            <p>jQuery 是一个 JavaScript 库</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4>【学习 Vue.js】 </h4>
+                            <img src="./images/vue.png" />
+                            <p>Vue.js 是一套构建用户界面的渐进式框架。</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4>【学习 React】 </h4>
+                            <img src="./images/rect.png" />
+                            <p>React 是一个用于构建用户界面的 JAVASCRIPT 库</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4> 【学习 Node.js】 </h4>
+                            <img src="./images/nd.png" />
+                            <p> Node.js 是运行在服务端的 JavaScript</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4> 【学习 AJAX】 </h4>
+                            <img src="./images/aj.png" />
+                            <p>AJAX = Asynchronous JavaScript and XML（异步的 JavaScript 和 XML） </p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4> 【学习 JSON】 </h4>
+                            <img src="./images/json.png" />
+                            <p> JSON 是存储和交换文本信息的语法</p>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+            <section>
+                <h3>JavaScript</h3>
+                <ul>
+                    <li>
+                        <a href="https://www.runoob.com/">
+                            <h4>【学习JavaScript】</h4>
+                            <img src="./images/js.png" />
+                            <p>JavaScript 是 Web 的编程语言</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4>【学习 HTML DOM】</h4>
+                            <img src="./images/hd.png" />
+                            <p>HTML DOM 定义了访问和操作 HTML 文档的标准方法</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4> 【学习 jQuery】 </h4>
+                            <img src="./images/jq.png" />
+                            <p>jQuery 是一个 JavaScript 库</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4>【学习 Vue.js】 </h4>
+                            <img src="./images/vue.png" />
+                            <p>Vue.js 是一套构建用户界面的渐进式框架。</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4>【学习 React】 </h4>
+                            <img src="./images/rect.png" />
+                            <p>React 是一个用于构建用户界面的 JAVASCRIPT 库</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4> 【学习 Node.js】 </h4>
+                            <img src="./images/nd.png" />
+                            <p> Node.js 是运行在服务端的 JavaScript</p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4> 【学习 AJAX】 </h4>
+                            <img src="./images/aj.png" />
+                            <p>AJAX = Asynchronous JavaScript and XML（异步的 JavaScript 和 XML） </p>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <h4> 【学习 JSON】 </h4>
+                            <img src="./images/json.png" />
+                            <p> JSON 是存储和交换文本信息的语法</p>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        Copyright © 2013-2020 菜鸟教程 runoob.com All Rights Reserved. 备案号：闽ICP备15012807号-1
+    </footer>
+</body>
+</html>
